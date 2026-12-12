@@ -2,96 +2,80 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Usuario;
-use App\Models\Fornecedor;
 use App\Models\ProdutoFornecedor;
-use Illuminate\Support\Facades\DB;
+use App\Models\Usuario;
 use Carbon\Carbon;
-
+use Illuminate\Support\Facades\DB;
 
 class RelatorioController extends Controller
 {
-    // 1️⃣ Compras por usuário
+    // Mantém o formato consumido pela view, mas deixa itens e relações fora da memória.
     public function comprasPorUsuario()
     {
-        $usuarios = Usuario::with(['carrinhos.itens.produto'])->get();
+        $inicio = now()->subMonths(5)->startOfMonth();
+        $contagens = DB::table('carrinhos')
+            ->select('id_usuarios', DB::raw("DATE_FORMAT(created_at, '%Y-%m') as mes"), DB::raw('COUNT(*) as total'))
+            ->where('status', 'finalizado')->where('created_at', '>=', $inicio)
+            ->groupBy('id_usuarios', 'mes')->get()
+            ->groupBy('id_usuarios');
+
+        $usuarios = Usuario::query()->select('id_usuarios', 'nome_completo')->get();
+        foreach ($usuarios as $usuario) {
+            $usuario->comprasPorMes = $contagens->get($usuario->id_usuarios, collect())->keyBy('mes');
+        }
+
         return view('admin.relatorios.usuarios', compact('usuarios'));
     }
 
-    // 2️⃣ Vendas por fornecedor
-public function vendasPorFornecedor()
-{
-    $seisMesesAtras = now()->subMonths(5)->startOfMonth();
-    $hoje = now()->endOfMonth();
+    public function vendasPorFornecedor()
+    {
+        $inicio = now()->subMonths(5)->startOfMonth();
+        $labels = [];
+        for ($i = 0; $i < 6; $i++) $labels[] = now()->subMonths(5 - $i)->format('m/Y');
 
-    // Pega todos os fornecedores e produtos
-    $fornecedores = Fornecedor::with('produtos.carrinhoItens.carrinho')->get();
+        // Agrega no banco para não hidratar produtos, itens e carrinhos de toda a loja.
+        $totais = DB::table('produtos_fornecedores as p')
+            ->join('carrinho_itens as i', 'i.produto_id', '=', 'p.id_produtos')
+            ->join('carrinhos as c', 'c.id', '=', 'i.carrinho_id')
+            ->where('c.status', 'finalizado')->where('c.created_at', '>=', $inicio)
+            ->select('p.id_fornecedores', DB::raw("DATE_FORMAT(c.created_at, '%m/%Y') as mes"), DB::raw('SUM(i.quantidade) as total'))
+            ->groupBy('p.id_fornecedores', 'mes')->get()->groupBy('id_fornecedores');
 
-    $labels = [];
-    for ($i = 0; $i < 6; $i++) {
-        $labels[] = now()->subMonths(5 - $i)->format('m/Y'); // Formato MM/YYYY
+        $dadosFornecedores = DB::table('fornecedores')->select('id_fornecedores', 'nome_empresa')->get()->map(function ($fornecedor) use ($labels, $totais) {
+            $porMes = $totais->get($fornecedor->id_fornecedores, collect())->keyBy('mes');
+            return ['nome' => $fornecedor->nome_empresa, 'valores' => array_map(
+                fn ($mes) => (int) ($porMes->get($mes)->total ?? 0), $labels
+            )];
+        });
+
+        return view('admin.relatorios.fornecedores', compact('labels', 'dadosFornecedores'));
     }
 
-    $dadosFornecedores = $fornecedores->map(function($fornecedor) use ($labels, $seisMesesAtras, $hoje) {
-        $valores = [];
-
-        foreach ($labels as $label) {
-            [$mes, $ano] = explode('/', $label);
-
-            $total = $fornecedor->produtos->sum(function($produto) use ($mes, $ano, $seisMesesAtras, $hoje) {
-                return $produto->carrinhoItens->sum(function($item) use ($mes, $ano, $seisMesesAtras, $hoje) {
-                    $carrinho = $item->carrinho;
-
-                    if (!$carrinho || $carrinho->status !== 'finalizado') return 0;
-
-                    $data = $carrinho->created_at->format('m/Y');
-                    return $data === "$mes/$ano" ? $item->quantidade : 0;
-                });
-            });
-
-            $valores[] = $total;
-        }
-
-        return [
-            'nome' => $fornecedor->nome_empresa,
-            'valores' => $valores,
-        ];
-    });
-
-    return view('admin.relatorios.fornecedores', compact('labels', 'dadosFornecedores'));
-}
-
-
-
-    // 3️⃣ Produtos mais vendidos (últimos 7 dias)
-   public function produtosMaisVendidos()
-{
-    $produtos = ProdutoFornecedor::with(['carrinhoItens.carrinho'])->get();
-
-    $produtosVendidos = $produtos->map(function($produto) {
+    public function produtosMaisVendidos()
+    {
+        $inicio = now()->subDays(6)->startOfDay();
         $dias = [];
-        $vendasPorDia = [];
-
-        // últimos 7 dias
+        $datas = [];
         for ($i = 6; $i >= 0; $i--) {
-            $data = Carbon::now()->subDays($i);
+            $data = now()->subDays($i);
+            $datas[] = $data->format('Y-m-d');
             $dias[] = $data->format('d/m');
-
-            $total = $produto->carrinhoItens
-                ->where('carrinho.status', 'finalizado')
-                ->where(fn($c) => $c->carrinho->created_at->format('Y-m-d') == $data->format('Y-m-d'))
-                ->sum('quantidade');
-
-            $vendasPorDia[] = $total;
         }
 
-        $produto->dias = $dias;
-        $produto->vendasPorDia = $vendasPorDia;
+        $totais = DB::table('carrinho_itens as i')
+            ->join('carrinhos as c', 'c.id', '=', 'i.carrinho_id')
+            ->where('c.status', 'finalizado')->where('c.created_at', '>=', $inicio)
+            ->select('i.produto_id', DB::raw('DATE(c.created_at) as dia'), DB::raw('SUM(i.quantidade) as total'))
+            ->groupBy('i.produto_id', 'dia')->get()->groupBy('produto_id');
 
-        return $produto;
-    });
+        // Preserva um card por produto, inclusive sem vendas, como fazia o relatório anterior.
+        $produtosVendidos = ProdutoFornecedor::query()->select('id_produtos', 'nome')->get()->map(function ($produto) use ($totais, $datas, $dias) {
+            $porDia = $totais->get($produto->id_produtos, collect())->keyBy('dia');
+            $produto->dias = $dias;
+            $produto->vendasPorDia = array_map(fn ($dia) => (int) ($porDia->get($dia)->total ?? 0), $datas);
+            return $produto;
+        });
 
-    return view('admin.relatorios.produtos', compact('produtosVendidos'));
-}
+        return view('admin.relatorios.produtos', compact('produtosVendidos'));
+    }
 }

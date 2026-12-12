@@ -61,6 +61,7 @@
                 </div>
             @endif
         @endforeach
+        <div class="mt-6">{{ $pedidos->links() }}</div>
     @else
         <p class="text-gray-400">Nenhum pedido encontrado para este usuário.</p>
     @endif

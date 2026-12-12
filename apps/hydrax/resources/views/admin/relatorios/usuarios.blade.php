@@ -46,13 +46,7 @@
     foreach($usuarios as $usuario){
         $compras = [];
         foreach($meses as $mes){
-            $compras[] = $usuario->carrinhos
-                ->where('status','finalizado')
-                ->whereBetween('created_at', [
-                    Carbon::parse($mes.'-01')->startOfMonth(),
-                    Carbon::parse($mes.'-01')->endOfMonth()
-                ])
-                ->count();
+            $compras[] = (int) ($usuario->comprasPorMes->get($mes)->total ?? 0);
         }
         $usuariosDados[] = [
             'nome' => $usuario->nome_completo,

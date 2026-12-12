@@ -160,12 +160,7 @@ Route::get('/produtos/buscar', [ProdutoController::class, 'buscar'])->name('prod
 Route::get('/marcas/{slug}', [ProdutoController::class, 'marca'])->name('marcas.mostrar');
 
 
-Route::get('/produtos', [ProdutoController::class, 'listar']);
 Route::post('/ia/buscar', [IAController::class, 'buscar'])->name('ia.buscar');
-
-Route::get('/quiz', function () {
-    return view('quiz'); // Laravel procura em resources/views/quiz.blade.php
-});
 
 
 /*

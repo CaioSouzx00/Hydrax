@@ -83,6 +83,7 @@
                     </div>
                 </div>
             @endforeach
+            <div class="col-span-full mt-6">{{ $produtos->links() }}</div>
         </div>
     @else
         <div class="flex flex-col items-center justify-center py-10">

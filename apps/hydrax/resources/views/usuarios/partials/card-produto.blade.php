@@ -71,7 +71,7 @@
                     <div class="flex items-center space-x-[1px]">
                         @php
                             $notaMediaCard = $produto->avaliacoes_avg_nota ?? 0;
-                            $avaliacoesContador = $produto->avaliacoes->count() ?? 0;
+                            $avaliacoesContador = $produto->avaliacoes_count ?? 0;
                         @endphp
 
                         @for ($i = 1; $i <= 5; $i++)

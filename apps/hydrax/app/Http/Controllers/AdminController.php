@@ -316,7 +316,10 @@ public function listarProdutos(Request $request)
     // Histórico de compras do usuário
     public function historicoCompras($id) {
         $usuario = Usuario::findOrFail($id);
-        $pedidos = $usuario->carrinhos()->with('itens.produto')->get();
+        $pedidos = $usuario->carrinhos()->with(['itens' => function ($query) {
+            $query->select('id', 'carrinho_id', 'produto_id', 'quantidade')
+                ->with('produto:id_produtos,nome,preco,fotos');
+        }])->latest()->paginate(12);
         return view('admin.historico-compra', compact('usuario','pedidos'));
     }
 
@@ -331,7 +334,10 @@ public function listarFornecedores()
 public function historicoProdutos($id)
 {
     $fornecedor = \App\Models\Fornecedor::findOrFail($id);
-    $produtos = $fornecedor->produtos()->get(); // assumindo relacionamento no model
+    $produtos = $fornecedor->produtos()->select([
+        'id_produtos', 'id_fornecedores', 'nome', 'preco', 'ativo', 'categoria', 'fotos',
+        'descricao',
+    ])->latest('id_produtos')->paginate(12);
     return view('admin.historico-produtos', compact('fornecedor','produtos'));
 }
 

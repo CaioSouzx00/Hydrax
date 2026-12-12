@@ -29,8 +29,10 @@ class ProdutoController extends Controller
     $marca = $request->input('marca');
 
     $produtosQuery = ProdutoFornecedor::ativos()
-        ->with(['avaliacoes', 'marca'])
-        ->withAvg('avaliacoes', 'nota');
+        // Cards precisam da média e da contagem, não dos Models de cada avaliação.
+        ->with(['marca:id,nome', 'fornecedor:id_fornecedores,nome_empresa,foto'])
+        ->withAvg('avaliacoes', 'nota')
+        ->withCount('avaliacoes');
 
     if ($query !== '') { 
         $produtosQuery->where(function ($q) use ($query) {
