@@ -7,13 +7,17 @@
   <title>Hydrax - Login</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    input { border-radius: .75rem !important; border-color: rgba(255,255,255,.14) !important; background-color: rgba(17,19,21,.75) !important; }
+    input:focus-visible { outline: 2px solid #e0a443; outline-offset: 2px; }
+  </style>
 </head>
 
-<body class="h-screen overflow-hidden m-0 p-0 text-white font-sans bg-gradient-to-br from-[#211828] via-[#0b282a] to-[#17110d] animate-[moveBackground_20s_linear_infinite]">
+<body class="min-h-screen m-0 p-0 overflow-x-hidden bg-[#111315] text-white font-sans antialiased bg-[radial-gradient(ellipse_at_15%_10%,rgba(32,55,58,.42),transparent_45%),linear-gradient(145deg,#111315,#181a1c_60%,#101213)]">
 
 
 <a href="{{ route('home') }}"
-   class="group fixed top-4 left-4 z-50 flex h-10 w-10 items-center rounded-full bg-[#14ba88] text-white overflow-hidden transition-all duration-300 ease-in-out hover:w-28 hover:bg-[#4a8978]"
+  class="group fixed top-4 left-4 z-50 flex h-10 w-10 items-center rounded-full border border-white/10 bg-[#202426] text-white overflow-hidden transition-all duration-300 ease-in-out hover:w-28 hover:bg-[#303638] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443]"
    title="Voltar para Início" aria-label="Botão Voltar">
 
   <!-- Ícone sempre visível e centralizado -->
@@ -32,8 +36,8 @@
 
 
   <!-- Container Principal -->
-<div class="flex items-center justify-center w-full h-full px-4">
-  <main class="flex flex-col lg:flex-row w-full max-w-7xl h-auto lg:h-[90%] bg-black/30 rounded-md border border-gray-800 p-4 lg:p-8 relative backdrop-blur-md shadow-[0_4px_20px_rgba(84,36,9,0.4)] overflow-hidden">
+<div class="flex min-h-screen w-full items-center justify-center px-4 py-10 sm:py-12">
+  <main class="relative flex min-h-[min(90vh,820px)] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#191c1e]/90 p-3 shadow-[0_24px_80px_rgba(0,0,0,.4)] backdrop-blur-md sm:p-5 lg:flex-row lg:p-6">
 
     <!-- Imagem -->
     <div class="hidden lg:flex w-1/2 items-center justify-center rounded-md bg-cover bg-center shadow-[0_4px_20px_rgba(84,36,9,0.3)] relative"
@@ -43,7 +47,7 @@
     </div>
 
     <!-- Área de Login -->
-    <div class="w-full lg:w-1/2 bg-black/20 rounded-md flex items-center justify-center p-6 sm:p-8 shadow-[0_4px_30px_rgba(84,36,9,0.4)]">
+    <div class="w-full lg:w-1/2 bg-[#151719] rounded-2xl flex items-center justify-center p-6 sm:p-8">
       <section class="p-4 sm:p-8 rounded-3xl w-full max-w-sm text-left">
 
         <div class="text-center max-w-md mx-auto space-y-3">
@@ -121,7 +125,7 @@
           </p>
         </div>
 
-        <footer class="mt-16 text-center text-xs text-white/60 hover:text-indigo-300 transition duration-300">
+        <footer class="mt-10 text-center text-xs text-white/60 transition duration-300 hover:text-[#e0a443]">
           &copy; 2025 <strong>Hydrax</strong> - Todos os direitos reservados
         </footer>
 

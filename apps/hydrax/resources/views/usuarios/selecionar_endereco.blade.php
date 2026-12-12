@@ -7,7 +7,7 @@
     <title>Finalizar Compra - Hydrax</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gradient-to-b from-[#211828] via-[#0b282a] to-[#17110d] text-white">
+<body class="min-h-screen bg-[#111315] bg-[radial-gradient(ellipse_at_50%_-20%,rgba(32,55,58,.38),transparent_55%),linear-gradient(180deg,#111315,#151719_52%,#101213)] text-[#f4f1eb] antialiased">
 
 @php
     $usuario = Auth::guard('usuarios')->user();
@@ -32,7 +32,7 @@
     }
 @endphp
 
-<div class="container mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-12 py-10">
+<div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-20 sm:px-6 md:grid-cols-3 md:gap-8 lg:px-8">
 
     <!-- Coluna esquerda -->
     <div class="md:col-span-2 space-y-10">
@@ -59,7 +59,7 @@
         @endif
 
         <!-- Endereço -->
-        <div class="bg-[#1b1b27] p-6 rounded-2xl shadow-md border border-[#d5891b]/20">
+        <div class="rounded-2xl border border-white/10 bg-[#191c1e]/90 p-5 shadow-[0_18px_48px_rgba(0,0,0,.22)] sm:p-6">
             <h2 class="font-extrabold uppercase mb-4 text-gray-300 border-b border-[#d5891b]/50 w-fit text-lg">Endereço de entrega</h2>
             @if($enderecos->isEmpty())
                 <form action="{{ route('usuarios.enderecos.store') }}" method="POST" class="space-y-4">
@@ -141,13 +141,13 @@
         </div>
 
         <!-- Entrega -->
-        <div class="bg-[#1b1b27]/30 p-6 rounded-2xl shadow-md border border-[#d5891b]/20">
+        <div class="rounded-2xl border border-white/10 bg-white/[.025] p-5 sm:p-6">
             <h2 class="font-extrabold uppercase text-gray-300">Opções de entrega</h2>
             <p class="text-sm text-gray-400">Entrega padrão — R$15,00</p>
         </div>
 
         <!-- Pagamento -->
-        <div class="bg-[#1b1b27]/30 p-6 rounded-2xl shadow-md border border-[#d5891b]/20">
+        <div class="rounded-2xl border border-white/10 bg-white/[.025] p-5 sm:p-6">
             <h2 class="font-extrabold uppercase text-gray-300">Pagamento</h2>
             <p class="text-sm text-gray-400">Será gerada uma chave PIX após finalizar.</p>
         </div>
@@ -158,7 +158,7 @@
 
         <!-- Cupons -->
         @if($cupons->isNotEmpty())
-            <div class="bg-[#1b1b27]/30 mt-10 p-4 rounded-2xl shadow-md border border-[#d5891b]/20">
+            <div class="mt-0 rounded-2xl border border-white/10 bg-[#191c1e]/90 p-5 shadow-[0_18px_48px_rgba(0,0,0,.22)] md:mt-2">
                 <h2 class="font-extrabold uppercase mb-2 text-gray-300 text-sm border-b border-[#d5891b]/80 w-fit">Cupons disponíveis</h2>
                 <ul class="space-y-2 text-sm text-gray-300">
                     @foreach($cupons as $cupom)

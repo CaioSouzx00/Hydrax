@@ -7,9 +7,9 @@
     <title>Minha Lista de Desejos</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class=" min-h-screen bg-gradient-to-br from-[#211828] via-[#0b282a] to-[#17110d] text-white font-poppins">
+<body class="min-h-screen bg-[#111315] bg-[radial-gradient(ellipse_at_50%_-20%,rgba(32,55,58,.38),transparent_55%),linear-gradient(180deg,#111315,#151719_52%,#101213)] font-poppins text-[#f4f1eb] antialiased">
 <!-- Navbar -->
-  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-gradient-to-br from-[#211828]/90 via-[#0b282a]/90 to-[#17110d]/90ss border-b border-[#7f3a0e] shadow-sm">
+  <header class="fixed top-0 left-0 w-full z-50 border-b border-white/10 bg-[#151719]/90 shadow-sm backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
 
       <!-- Logo -->
@@ -48,11 +48,11 @@
     </span> 
 </a>
 
-<div class="max-w-7xl mx-auto p-6">
-    <h1 class="text-3xl font-bold mb-8 text-white mt-24 border-b border-[#d5891b]/80 w-fit">MINHA LISTA DE DESEJOS</h1>
+<div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <h1 class="mt-24 mb-8 w-fit border-b border-[#e0a443]/50 pb-3 text-2xl font-semibold tracking-wide text-white sm:text-3xl">MINHA LISTA DE DESEJOS</h1>
 
     @if($desejos->count() > 0)
-    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         @foreach($desejos as $desejo)
             @php
                 $produto = $desejo->produto;
@@ -60,7 +60,7 @@
                 $fotoPrincipal = $fotos[0] ?? 'https://via.placeholder.com/400x400?text=Produto';
             @endphp
 
-            <div class="bg-gradient-to-b from-[#211828] via-[#0b282a] to-[#17110d] border border-[#d5891b]/30 rounded-xl shadow-lg overflow-hidden relative group hover:border-[#d5891b]/50 transition-all duration-300">
+            <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#191c1e] shadow-[0_14px_40px_rgba(0,0,0,.22)] transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_20px_48px_rgba(0,0,0,.35)]">
                 
 {{-- Botão remover / Curtir --}}
 <form action="{{ route('lista-desejos.destroy', $produto->id_produtos) }}" method="POST" class="absolute top-3 right-3 z-50">
@@ -81,15 +81,15 @@
                 {{-- Link para detalhes do produto --}}
                 <a href="{{ route('produtos.detalhes', $produto->id_produtos) }}">
                     {{-- Foto do produto --}}
-                    <div class="w-full h-64">
-                        <img src="{{ asset('storage/' . $fotoPrincipal) }}" alt="{{ $produto->nome }}" class="w-full h-full object-cover">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-[#222628]">
+                        <img src="{{ asset('storage/' . $fotoPrincipal) }}" alt="{{ $produto->nome }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
                     </div>
 
                     {{-- Info do produto --}}
                     <div class="p-4 flex flex-col space-y-2">
                         <h3 class="text-lg font-semibold truncate text-white" title="{{ $produto->nome }}">{{ $produto->nome }}</h3>
                         <p class="text-gray-400 text-sm truncate">{{ $produto->categoria ?? 'Categoria não informada' }}</p>
-                        <p class="text-lg font-bold text-[#14ba88]">R$ {{ number_format($produto->preco, 2, ',', '.') }}</p>
+                        <p class="text-lg font-semibold text-[#e0a443]">R$ {{ number_format($produto->preco, 2, ',', '.') }}</p>
 
                         {{-- Info do fornecedor --}}
                         <div class="flex items-center space-x-2 mt-2">

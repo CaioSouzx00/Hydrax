@@ -2,44 +2,46 @@
     $isDesejado = in_array($produto->id_produtos, $idsDesejados ?? []);
 @endphp
 
-<div class="relative w-96 mr-12">
+<article class="group relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-[#17191b] shadow-[0_16px_45px_rgba(0,0,0,.22)] transition duration-300 hover:-translate-y-1 hover:border-[#d5891b]/45 hover:shadow-[0_24px_55px_rgba(0,0,0,.34)]">
 
     {{-- Card clicável --}}
-    <a href="{{ route('produtos.detalhes', $produto->id_produtos) }}" class="block w-full h-full relative z-10">
-        <div class="bg-[#111]/50 border border-[#222] rounded-xl shadow-lg p-8 min-h-[580px] cursor-pointer hover:border-[#D5891B]/20 transition-all duration-200 flex flex-col">
+    <a href="{{ route('produtos.detalhes', $produto->id_produtos) }}" class="block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#e0a443]">
+        <div class="flex h-full flex-col">
 
             {{-- Imagem do produto --}}
             @php
                 $fotos = is_array($produto->fotos) ? $produto->fotos : json_decode($produto->fotos, true);
                 $foto = is_array($fotos) && count($fotos) > 0 ? $fotos[0] : null;
             @endphp
-            <div class="w-full mb-4">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#202326]">
                 <img src="{{ $foto ? asset('storage/' . $foto) : 'https://via.placeholder.com/400x400?text=Produto' }}" 
                      alt="Imagem do Produto" 
-                     class="w-full h-72 object-cover rounded-lg border border-[#D5891B]/20 shadow-sm" />
+                     loading="lazy"
+                     class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
             </div>
 
             {{-- Conteúdo --}}
-            <div class="flex flex-col space-y-3">
-                <h3 class="text-base font-semibold text-white truncate" title="{{ $produto->nome }}">
+            <div class="flex flex-1 flex-col space-y-3 p-4 sm:p-5">
+                <h3 class="truncate text-base font-semibold leading-snug text-white" title="{{ $produto->nome }}">
                     {{ $produto->nome }}
                 </h3>
 
-                <p class="text-xs text-gray-400">{{ $produto->categoria }}</p>
+                <p class="text-[10px] font-semibold uppercase tracking-[.18em] text-[#d7a65d]">{{ $produto->categoria }}</p>
 
-                <p class="text-white font-bold text-lg mt-1">
+                <p class="mt-1 text-lg font-bold text-white">
                     R$ {{ number_format($produto->preco, 2, ',', '.') }}
                 </p>
 
                 {{-- Fornecedor --}}
-                <div class="flex items-center space-x-2 mt-2">
-<img class="rounded-full w-12 h-12" 
+                <div class="mt-2 flex items-center gap-2 border-t border-white/8 pt-3">
+<img class="h-7 w-7 rounded-full border border-white/10 object-cover"
     src="{{ $produto->fornecedor?->foto 
             ? asset('storage/' . $produto->fornecedor->foto) 
             : 'https://via.placeholder.com/40x40?text=F' }}" 
-    alt="Foto do fornecedor"
+    alt=""
+    loading="lazy"
 />
-                    <span class="text-xs text-gray-400">
+                    <span class="truncate text-xs text-gray-400">
                         {{ $produto->fornecedor->nome_empresa ?? 'Fornecedor não informado' }}
                     </span>
                 </div>
@@ -49,7 +51,7 @@
             </div>
         </div>
     </a>
-</div>
+</article>
 
 {{-- Script AJAX para wishlist --}}
 <script>

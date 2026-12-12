@@ -15,9 +15,9 @@
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-[#211828] via-[#0b282a] to-[#17110d] text-white">
+<body class="min-h-screen bg-[#111315] bg-[radial-gradient(ellipse_at_50%_-20%,rgba(32,55,58,.38),transparent_55%),linear-gradient(180deg,#111315,#151719_52%,#101213)] text-[#f4f1eb] antialiased">
 
-<div class="container mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+<div class="mx-auto mt-16 grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 sm:px-6 lg:mt-20 lg:grid-cols-3 lg:gap-10 lg:px-8">
 
     <!-- COLUNA PRINCIPAL: CARRINHO -->
     <div class="lg:col-span-2">
@@ -37,16 +37,16 @@
 </a>
         </div>
 
-        <h1 class="text-3xl font-bold mb-6">SEU CARRINHO</h1>
+        <h1 class="mb-6 text-2xl font-semibold tracking-wide text-white sm:text-3xl">SEU CARRINHO</h1>
 
         <!-- Mensagens -->
         @if(session('success'))
-            <div class="bg-green-600/60 border border-green-600 text-white p-3 rounded mb-6">
+            <div role="status" class="mb-6 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-4 text-emerald-100">
                 {{ session('success') }}
             </div>
         @endif
         @if(session('error'))
-            <div class="bg-red-600/60 border border-red-600 text-white p-3 rounded mb-6">
+            <div role="alert" class="mb-6 rounded-xl border border-red-400/20 bg-red-400/10 p-4 text-red-100">
                 {{ session('error') }}
             </div>
         @endif
@@ -67,38 +67,38 @@
                     $foto = (is_array($fotos) && !empty($fotos)) ? $fotos[0] : null;
                 @endphp
 
-                <div class="flex flex-col md:flex-row items-center justify-between border-t border-gray-700 py-4 px-4 hover:bg-[#14ba88]/10">
+                <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/8 bg-white/[.025] p-4 transition hover:border-white/15 hover:bg-white/[.04] sm:flex-row sm:items-center">
 
     <!-- Link para o detalhe do produto -->
-        <a href="{{ route('produtos.detalhes', $item->produto->id_produtos) }}" class="flex items-center flex-1">
+        <a href="{{ route('produtos.detalhes', $item->produto->id_produtos) }}" class="flex min-w-0 flex-1 items-center gap-4">
 
         <!-- Imagem -->
         <img src="{{ $foto ? asset('storage/' . $foto) : 'https://via.placeholder.com/100' }}" 
              alt="{{ $item->produto->nome }}" 
-             class="w-36 h-36 object-cover rounded-lg mr-4 mb-3 md:mb-0">
+             class="h-24 w-24 shrink-0 rounded-xl border border-white/8 object-cover sm:h-28 sm:w-28">
 
         <!-- Informações -->
         <div>
-            <p class="font-semibold text-lg">{{ $item->produto->nome }}</p>
+            <p class="font-semibold leading-snug text-white">{{ $item->produto->nome }}</p>
             <p class="text-gray-400">Tamanho: {{ $item->tamanho ?? 'Único' }}</p>
             <p class="text-gray-400">Quantidade: {{ $item->quantidade }}</p>
             @if($item->quantidade <= 2)
-                <p class="text-red-500 font-medium">Baixo estoque</p>
+                <p class="mt-1 text-xs font-medium text-amber-300">Baixo estoque</p>
             @endif
             <p class="mt-1">Preço unitário: 
                 <span class="font-semibold">R$ {{ number_format($item->produto->preco, 2, ',', '.') }}</span>
             </p>
-            <p class="text-[#D5891B]">Subtotal: 
+            <p class="text-[#e0a443]">Subtotal:
                 <span class="font-semibold">R$ {{ number_format($subtotal, 2, ',', '.') }}</span>
             </p>
         </div>
     </a>
 
     <!-- Botão remover -->
-    <form action="{{ route('carrinho.remover', [$item->produto_id, $item->tamanho]) }}" method="POST" class="mt-3 md:mt-0">
+        <form action="{{ route('carrinho.remover', [$item->produto_id, $item->tamanho]) }}" method="POST" class="mt-1 sm:mt-0">
         @csrf
         @method('DELETE')
-        <button type="submit" class="bg-red-600/50 border border-red-700 text-white px-4 py-2 rounded-lg hover:bg-red-700/80 transition">
+        <button type="submit" class="rounded-xl border border-red-400/20 bg-red-400/[.06] px-4 py-2.5 text-sm font-medium text-red-200 transition hover:border-red-400/40 hover:bg-red-400/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300">
             Remover
         </button>
     </form>
@@ -106,13 +106,13 @@
 
             @endforeach
         @else
-            <p class="text-gray-400">Seu carrinho está vazio.</p>
+            <p class="rounded-2xl border border-white/8 bg-white/[.025] px-6 py-14 text-center text-gray-400">Seu carrinho está vazio.</p>
         @endif
     </div>
 
     <!-- COLUNA DIREITA: RESUMO DO PEDIDO -->
-    <div class="bg-black/30 border border-[#333] rounded-xl p-6 mt-20 h-fit shadow-lg">
-        <h2 class="text-xl font-bold mb-12">RESUMO DO PEDIDO:</h2>
+    <div class="h-fit rounded-2xl border border-white/10 bg-[#191c1e]/90 p-5 shadow-[0_18px_48px_rgba(0,0,0,.25)] lg:sticky lg:top-24 lg:mt-2 lg:p-6">
+        <h2 class="mb-8 border-b border-white/8 pb-4 text-base font-semibold tracking-wide text-white">RESUMO DO PEDIDO</h2>
 
         <div class="flex justify-between text-gray-300 mb-2">
             <span>{{ $carrinho ? $carrinho->itens->sum('quantidade') : 0 }} item(s)</span>
@@ -122,35 +122,14 @@
             <span>Entrega</span>
             <span>R$ 15,00</span>
         </div>
-        <div class="flex justify-between text-lg font-bold border-t border-gray-700 pt-3 mb-6">
+        <div class="mb-6 flex justify-between border-t border-white/10 pt-4 text-lg font-semibold text-white">
             <span>Total</span>
             <span>R$ {{ number_format($total + 15, 2, ',', '.') }}</span>
         </div>
 
 <a href="{{ route('carrinho.finalizar') }}" 
-   class="relative w-full px-5 py-3 overflow-hidden font-bold text-gray-600 bg-white border border-[#14ba88] rounded-lg shadow-inner group text-lg text-center inline-block">
-
-    <!-- bordas animadas -->
-    <span class="absolute top-0 left-0 w-0 h-0 transition-all duration-200 
-                 border-t-2 border-[#14ba88] group-hover:w-full ease"></span>
-    <span class="absolute bottom-0 right-0 w-0 h-0 transition-all duration-200 
-                 border-b-2 border-[#14ba88] group-hover:w-full ease"></span>
-
-    <!-- preenchimento verde -->
-    <span class="absolute top-0 left-0 w-full h-0 transition-all duration-300 
-                 delay-200 bg-[#14ba88] group-hover:h-full ease"></span>
-    <span class="absolute bottom-0 left-0 w-full h-0 transition-all duration-300 
-                 delay-200 bg-[#14ba88] group-hover:h-full ease"></span>
-
-    <!-- overlay mais escuro -->
-    <span class="absolute inset-0 w-full h-full duration-300 delay-300 
-                 bg-[#117c66] opacity-0 group-hover:opacity-100"></span>
-
-    <!-- texto -->
-    <span class="relative transition-colors duration-300 delay-200 
-                 group-hover:text-white ease">
-        FINALIZAR COMPRA
-    </span>
+   class="inline-flex w-full items-center justify-center rounded-xl bg-[#d5891b] px-5 py-3.5 text-base font-semibold text-[#171412] shadow-lg transition hover:bg-[#e4a642] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443] focus-visible:ring-offset-2 focus-visible:ring-offset-[#191c1e] active:scale-[.99]">
+    FINALIZAR COMPRA
 </a>
 
 
@@ -164,16 +143,12 @@
 
 <!-- RECOMENDAÇÕES -->
      <hr class="border-t ml-12 mr-12 border-[#d5891b]/20 my-12">
-<div class="container mt-16 mb-10">
-    <div class="pl-12">
-    <h2 class="text-2xl font-bold mb-2 border-b border-[#d5891b]/80 w-fit">RECOMENDADOS PARA VOCÊ</h2>
+<div class="mx-auto mb-12 mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-7 border-b border-white/10 pb-4">
+    <h2 class="w-fit text-xl font-semibold tracking-wide text-white sm:text-2xl">RECOMENDADOS PARA VOCÊ</h2>
     </div>
     <div id="produtos-container" 
-         class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[390px] pl-72 pr-16 scale-90 justify-center
-                [&>div]:bg-white/0 [&>div]:rounded-xl [&>div]:shadow 
-                [&>div]:hover:shadow-lg [&>div]:transition 
-                [&>div]:overflow-hidden [&>div]:relative
-                [&>div]:flex [&>div]:flex-col">
+         class="grid grid-cols-1 justify-center gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 lg:gap-5">
         @forelse($produtos ?? [] as $produto)
             @include('usuarios.partials.card-rec', ['produto' => $produto])
         @empty

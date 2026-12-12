@@ -11,6 +11,8 @@
   <style>
     body {
       font-family: 'Poppins', sans-serif;
+      background-color: #111315;
+      background-image: radial-gradient(ellipse at 50% -20%, rgba(32, 55, 58, .46), transparent 55%), linear-gradient(180deg, #111315 0%, #151719 48%, #101213 100%);
     }
 
     #overlay {
@@ -38,29 +40,30 @@
       max-height: 15rem;
       overflow-y: auto;
       z-index: 50;
-      background-color: white;
-      border-radius: 0.375rem; /* rounded */
-      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1),
-                  0 4px 6px -4px rgb(0 0 0 / 0.1);
+      background-color: #1b1f20;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 1rem;
+      box-shadow: 0 18px 40px -16px rgb(0 0 0 / .55);
     }
 
     #resultado_busca li {
       padding: 0.5rem 1rem;
       cursor: pointer;
-      color: black;
+      color: #f4f1eb;
+      transition: background-color .18s ease;
     }
 
     #resultado_busca li:hover {
-      background-color: #e5e7eb; /* Tailwind gray-200 */
+      background-color: rgba(213, 137, 27, .16);
     }
   </style>
 </head>
 
-<body class="min-h-screen bg-gradient-to-br from-[#211828] via-[#0b282a] to-[#17110d] text-white">
+<body class="min-h-screen overflow-x-hidden text-[#f4f1eb] antialiased">
 
   <!-- Navbar -->
-  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-gradient-to-br from-[#211828]/90 via-[#0b282a]/90 to-[#17110d]/90ss border-b border-[#7f3a0e] shadow-sm">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/[.08] bg-[#111315]/85 shadow-[0_8px_30px_rgba(0,0,0,.18)] backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
 
       <!-- Logo -->
       <div class="flex items-center gap-3">
@@ -72,9 +75,9 @@
 
         <!-- Busca estilizada com borda fina e expansão ao focar -->
 <div class="relative flex items-center w-44 transition-all duration-500 ease-in-out
-            focus-within:w-64 bg-white/10 rounded-2xl px-3 py-1.5 text-white
-            ring-0 ring-[#14ba88] focus-within:ring-2 focus-within:ring-[#c87f17]/70
-            shadow-md overflow-hidden">
+            focus-within:w-64 rounded-full border border-white/10 bg-white/[.06] px-4 py-2 text-white
+            ring-0 ring-[#e0a443] focus-within:ring-2 focus-within:ring-[#e0a443]/50
+            shadow-none overflow-hidden">
 
   <input 
     type="text" 
@@ -103,20 +106,20 @@
         @if (!Auth::guard('usuarios')->check())
         <!-- Links para visitante -->
         <a href="{{ route('usuarios.create') }}"
-          class="relative rounded-2xl px-5 py-2.5 overflow-hidden group bg-[#14ba88] hover:bg-gradient-to-r hover:from-[#14ba88] hover:to-[#1ce0a5] hover:ring-2 hover:ring-offset-2 hover:ring-[#1ce0a5] transition-all ease-out duration-300">
+          class="relative rounded-full px-5 py-2.5 overflow-hidden group bg-[#d5891b] text-[#151311] font-semibold hover:bg-[#e4a642] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111315] transition-all ease-out duration-200">
           <span
             class="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
           <span class="relative">Cadastrar</span>
         </a>
 
         <a href="{{ route('login.form') }}"
-          class="relative inline-flex items-center justify-start px-5 py-2.5 font-bold rounded-2xl group overflow-hidden">
+          class="relative inline-flex items-center justify-start px-5 py-2.5 font-semibold rounded-full group overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443]">
           <span
             class="w-32 h-32 rotate-45 translate-x-12 -translate-y-2 absolute left-0 top-0 bg-white opacity-[3%]"></span>
           <span
             class="absolute top-0 left-0 w-48 h-48 -mt-1 transition-all duration-500 ease-in-out rotate-45 -translate-x-56 -translate-y-24 bg-white opacity-100 group-hover:-translate-x-8"></span>
           <span class="relative w-full text-left text-white group-hover:text-gray-900">Entrar</span>
-          <span class="absolute inset-0 border-2 border-white rounded-2xl"></span>
+          <span class="absolute inset-0 border border-white/20 rounded-full"></span>
         </a>
 
         @else
@@ -285,43 +288,43 @@
 <main id="main-content" class="min-h-screen">
 
     <!-- Carrossel Full Width -->
-    <div id="carousel" class="relative w-full pt-32 pb-12">
-        <div class="overflow-hidden relative h-80">
+    <div id="carousel" class="relative mx-auto w-full max-w-[1600px] px-4 pb-10 pt-24 sm:px-6 md:pt-28 lg:px-8 lg:pb-16">
+        <div class="relative h-[clamp(22rem,52vw,40rem)] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#1b1f20] shadow-[0_30px_80px_rgba(0,0,0,.36)]">
             <div class="flex transition-transform duration-500" id="carousel-slides">
-                <div class="flex-shrink-0 w-full h-80 bg-black flex items-center justify-center text-white text-2xl">
+                <div class="relative flex h-full w-full flex-shrink-0 items-center justify-center bg-black text-2xl text-white after:absolute after:inset-0 after:bg-gradient-to-t after:from-black/20 after:via-transparent after:to-black/10">
                     <img src="/imagens/hydrax/5.png" alt="KYRIE NIKE" class="h-full w-full object-cover">
                 </div>
-                <div class="flex-shrink-0 w-full h-80 bg-red-900 flex items-center justify-center text-white text-2xl">
+                <div class="relative flex h-full w-full flex-shrink-0 items-center justify-center bg-red-900 text-2xl text-white after:absolute after:inset-0 after:bg-gradient-to-t after:from-black/20 after:via-transparent after:to-black/10">
                     <img src="/imagens/hydrax/9.png" alt="HARDEN ADIDAS" class="h-full w-full object-cover">
                 </div>
-                <div class="flex-shrink-0 w-full h-80 bg-blue-500 flex items-center justify-center text-white text-2xl">
+                <div class="relative flex h-full w-full flex-shrink-0 items-center justify-center bg-blue-500 text-2xl text-white after:absolute after:inset-0 after:bg-gradient-to-t after:from-black/20 after:via-transparent after:to-black/10">
                     <img src="/imagens/hydrax/7.png" alt="HALI PUMA" class="h-full w-full object-cover">
                 </div>
-                <div class="flex-shrink-0 w-full h-80 bg-red-900 flex items-center justify-center text-white text-2xl">
+                <div class="relative flex h-full w-full flex-shrink-0 items-center justify-center bg-red-900 text-2xl text-white after:absolute after:inset-0 after:bg-gradient-to-t after:from-black/20 after:via-transparent after:to-black/10">
                     <img src="/imagens/hydrax/6.png" alt="SABRINA NIKE" class="h-full w-full object-cover">
                 </div>
-                <div class="flex-shrink-0 w-full h-80 bg-blue-900 flex items-center justify-center text-white text-2xl">
+                <div class="relative flex h-full w-full flex-shrink-0 items-center justify-center bg-blue-900 text-2xl text-white after:absolute after:inset-0 after:bg-gradient-to-t after:from-black/20 after:via-transparent after:to-black/10">
                     <img src="/imagens/hydrax/8.png" alt="CURRY UA" class="h-full w-full object-cover">
                 </div>
             </div>
 
             <!-- Botões -->
             <div class="absolute inset-y-0 left-0 flex items-center">
-                <button id="prev" class="bg-black/30 text-white hover:bg-black/80 hover:text-white/30 p-2 rounded-full mx-4">‹</button>
+                <button id="prev" aria-label="Slide anterior" class="mx-3 rounded-full border border-white/20 bg-black/35 p-3 text-white shadow-lg backdrop-blur transition hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443] sm:mx-5">‹</button>
             </div>
             <div class="absolute inset-y-0 right-0 flex items-center">
-                <button id="next" class="bg-black/30 text-white hover:bg-black/80 hover:text-white/30 p-2 rounded-full mx-4">›</button>
+                <button id="next" aria-label="Próximo slide" class="mx-3 rounded-full border border-white/20 bg-black/35 p-3 text-white shadow-lg backdrop-blur transition hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443] sm:mx-5">›</button>
             </div>
         </div>
 
 <!-- Produtos Recomendados -->
-<div class="mt-16 mb-5">
-    <hr class="border-t border-[#d5891b]/20 ml-44 mr-44 my-12">
-    <div class="pl-24">
-        <h2 class="text-2xl font-bold border-b border-[#d5891b]/80 w-fit">NOVOS NA HYDRAX</h2>
+<div class="mx-auto mb-8 mt-10 max-w-7xl px-4 sm:px-6 lg:mt-14 lg:px-8">
+    <div class="mb-7 flex items-end justify-between border-b border-white/10 pb-4">
+        <h2 class="text-xl font-semibold tracking-wide text-white sm:text-2xl">NOVOS NA HYDRAX</h2>
+        <span class="hidden text-xs font-medium uppercase tracking-[.2em] text-gray-500 sm:block">Novidades selecionadas</span>
     </div>
     <div id="produtos-rec-container" 
-         class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[390px] pl-20 pr-16 scale-90 justify-center min-h-[200px]">
+         class="grid min-h-[200px] grid-cols-1 justify-center gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-4 xl:grid-cols-5">
         @forelse($ultimosProdutos ?? [] as $produto)
             @include('usuarios.partials.card-rec', compact('produto', 'idsDesejados'))
         @empty
@@ -329,7 +332,7 @@
             <svg class="w-16 h-16 text-[#14ba88]/70 mb-4 animate-bounce-subtle" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
-            <p class="text-[#14ba88]/80 text-lg font-semibold">
+            <p class="text-[#e0a443] text-lg font-semibold">
                 Nenhum produto disponível
             </p>
             <p class="text-gray-400 text-sm mt-1">
@@ -344,10 +347,10 @@
 
 
     <!-- Segundo Carrossel -->
-    <div id="carousel-2" class="relative w-full pt-12 pb-12">
-        <div class="overflow-hidden relative h-80">
+    <div id="carousel-2" class="relative mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <div class="relative h-48 overflow-hidden rounded-2xl border border-white/10 bg-[#1b1f20] sm:h-64 lg:h-80">
             <div class="flex transition-transform duration-500" id="carousel-slides-2">
-                    <img src="/imagens/hydrax/cll2.png" alt="Nike 1" class="h-full w-full pr-12 pl-12 object-cover">
+                    <img src="/imagens/hydrax/cll2.png" alt="Nike 1" loading="lazy" class="h-full w-full object-cover">
             </div>
 
             <!-- Botões -->
@@ -363,20 +366,18 @@
 
         
     </div>
-    <h2 class="relative text-2xl pl-24 pb-5 font-bold w-fit 
-           after:content-[''] after:block after:absolute after:left-24 after:right-0 after:bottom-0 
-           after:border-b after:border-[#d5891b]/80" id="catalago">
+    <h2 class="relative mx-auto mb-6 w-full max-w-7xl border-b border-white/10 px-4 pb-4 text-xl font-semibold tracking-wide text-white sm:px-6 sm:text-2xl lg:px-8" id="catalago">
   CATÁLOGO DE PRODUTOS
 </h2>
     <style>
         body { overflow-x: hidden; }
     </style>
 
-    <div class="flex relative">
+    <div class="relative mx-auto flex w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 <!-- Botão de filtros no fluxo normal -->
-<div class="absolute top-0 right-12">
+<div class="absolute right-4 top-0 z-30 sm:right-8">
   <button id="toggle-filtros" 
-          class="text-white hover:text-[#d5891b]/80 px-4 py-2 rounded-md flex items-center gap-2">
+          class="flex items-center gap-2 rounded-full border border-white/10 bg-[#1a1d1f] px-4 py-2 text-sm font-medium text-gray-200 shadow-lg transition hover:border-[#d5891b]/40 hover:text-[#e0a443] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443]">
     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L15 14.414V19a1 1 0 01-1.447.894l-4-2A1 1 0 019 17v-2.586L3.293 6.707A1 1 0 013 6V4z" />
     </svg>
@@ -387,20 +388,17 @@
 
 <!-- SIDEBAR DE FILTROS -->
 <form id="sidebar-filtros" method="GET" action="{{ route('dashboard') }}" 
-      class="w-64 p-5 mt-12 bg-black/30 backdrop-blur-md text-white border-r border-[#d5891b]/30 
-             absolute h-full z-40 transform -translate-x-full opacity-0 transition-all duration-500 ease-in-out rounded-r-lg">
+      class="absolute left-0 z-40 mt-12 max-h-[calc(100vh-7rem)] w-72 max-w-[calc(100vw-2rem)] -translate-x-full overflow-y-auto rounded-2xl border border-white/10 bg-[#191c1e]/95 p-5 text-white opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out">
 
     <!-- Gênero -->
-    <h3 class="font-semibold mb-3 text-[#d5891b]">Gênero</h3>
+    <h3 class="mb-3 text-xs font-semibold uppercase tracking-[.16em] text-[#e0a443]">Gênero</h3>
     <div class="flex flex-col gap-1">
         @foreach(['MASCULINO', 'FEMININO', 'UNISSEX'] as $g)
             <label class="cursor-pointer">
                 <input type="radio" name="genero" value="{{ $g }}" 
                        class="peer hidden" 
                        {{ request('genero') === $g ? 'checked' : '' }}>
-                <span class="flex items-center gap-2 px-2 py-1 border rounded-lg transition
-                            peer-checked:bg-[#d5891b]/30 peer-checked:border-[#d5891b]
-                            bg-black/30 border-[#d5891b]/30 hover:bg-[#d5891b]/20">
+                <span class="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[.03] px-3 py-2 text-sm transition hover:bg-white/[.07] peer-checked:border-[#d5891b]/60 peer-checked:bg-[#d5891b]/15">
                     {{ ucfirst(strtolower($g)) }}
                 </span>
             </label>
@@ -408,9 +406,9 @@
     </div>
 
     <!-- Categoria -->
-    <h3 class="font-semibold mt-5 mb-2 text-[#d5891b]">Categoria</h3>
+    <h3 class="mb-2 mt-5 text-xs font-semibold uppercase tracking-[.16em] text-[#e0a443]">Categoria</h3>
     <select name="categoria" 
-            class="w-full p-2 bg-black/30 text-white border border-[#d5891b]/50 rounded-lg backdrop-blur-sm focus:ring-2 focus:ring-[#d5891b] focus:outline-none">
+            class="w-full rounded-lg border border-white/10 bg-[#111315] p-2.5 text-sm text-white backdrop-blur-sm focus:border-[#d5891b]/70 focus:outline-none focus:ring-2 focus:ring-[#d5891b]/40">
         <option value="">Todas</option>
         <option value="Corrida" {{ request('categoria') === 'Corrida' ? 'selected' : '' }}>Corrida</option>
         <option value="Basquete" {{ request('categoria') === 'Basquete' ? 'selected' : '' }}>Basquete</option>
@@ -418,9 +416,9 @@
     </select>
 
     <!-- Marca -->
-    <h3 class="font-semibold mt-5 mb-2 text-[#d5891b]">Marca</h3>
+    <h3 class="mb-2 mt-5 text-xs font-semibold uppercase tracking-[.16em] text-[#e0a443]">Marca</h3>
     <select name="marca"
-            class="w-full p-2 bg-black/30 text-white border border-[#d5891b]/50 rounded-lg backdrop-blur-sm focus:ring-2 focus:ring-[#d5891b] focus:outline-none">
+            class="w-full rounded-lg border border-white/10 bg-[#111315] p-2.5 text-sm text-white backdrop-blur-sm focus:border-[#d5891b]/70 focus:outline-none focus:ring-2 focus:ring-[#d5891b]/40">
         <option value="">Todas</option>
         @foreach(($marcas ?? collect()) as $marca)
             <option value="{{ $marca->id }}" {{ (string)request('marca') === (string)$marca->id ? 'selected' : '' }}>
@@ -430,15 +428,13 @@
     </select>
 
     <!-- Tamanho -->
-    <h3 class="font-semibold mt-5 mb-2 text-[#d5891b]">Tamanho</h3>
+    <h3 class="mb-2 mt-5 text-xs font-semibold uppercase tracking-[.16em] text-[#e0a443]">Tamanho</h3>
     <div class="grid grid-cols-4 gap-2">
         @foreach([37,38,39,40,41,42,43,44,45,46] as $t)
             <label class="cursor-pointer">
                 <input type="radio" name="tamanho" value="{{ $t }}" class="peer hidden" 
                        {{ request('tamanho') == $t ? 'checked' : '' }}>
-                <span class="flex items-center justify-center w-12 h-12 border rounded-lg transition
-                            peer-checked:bg-[#d5891b]/30 peer-checked:border-[#d5891b]
-                            bg-black/30 border-[#d5891b]/30 hover:bg-[#d5891b]/20 text-white font-bold">
+                <span class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[.03] text-sm font-semibold text-white transition hover:bg-white/[.07] peer-checked:border-[#d5891b]/60 peer-checked:bg-[#d5891b]/20">
                     {{ $t }}
                 </span>
             </label>
@@ -446,16 +442,14 @@
     </div>
 
     <!-- Cor -->
-<h3 class="font-semibold mt-5 mb-2 text-[#d5891b]">Cor</h3>
+<h3 class="mb-2 mt-5 text-xs font-semibold uppercase tracking-[.16em] text-[#e0a443]">Cor</h3>
 <div class="flex flex-wrap gap-2">
     @isset($cores)
         @foreach($cores as $c)
             <label class="cursor-pointer">
                 <input type="radio" name="cor" value="{{ $c }}" class="peer hidden"
                        {{ request('cor') == $c ? 'checked' : '' }}>
-                <span class="flex items-center gap-2 px-3 py-1 border rounded-lg transition
-                            peer-checked:bg-[#d5891b]/30 peer-checked:border-[#d5891b]
-                            bg-black/30 border-[#d5891b]/30 hover:bg-[#d5891b]/20">
+                <span class="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[.03] px-3 py-2 text-sm transition hover:bg-white/[.07] peer-checked:border-[#d5891b]/60 peer-checked:bg-[#d5891b]/15">
                     {{ ucfirst($c) }}
                 </span>
             </label>
@@ -464,64 +458,44 @@
 </div>
 
     <!-- Preço -->
-    <h3 class="font-semibold mt-5 mb-2 text-[#d5891b]">Preço</h3>
+    <h3 class="mb-2 mt-5 text-xs font-semibold uppercase tracking-[.16em] text-[#e0a443]">Preço</h3>
     <div class="flex items-center gap-2">
         <input type="number" name="preco_min" placeholder="Mín" 
                value="{{ request('preco_min') ?? '' }}"
-               class="w-20 p-2 bg-black/30 text-white border border-[#d5891b]/50 rounded-lg focus:ring-2 focus:ring-[#d5891b] focus:outline-none">
+               class="w-full min-w-0 rounded-lg border border-white/10 bg-[#111315] p-2.5 text-sm text-white focus:border-[#d5891b]/70 focus:outline-none focus:ring-2 focus:ring-[#d5891b]/40">
         <span class="text-[#d5891b] font-bold">-</span>
         <input type="number" name="preco_max" placeholder="Máx" 
                value="{{ request('preco_max') ?? '' }}"
-               class="w-20 p-2 bg-black/30 text-white border border-[#d5891b]/50 rounded-lg focus:ring-2 focus:ring-[#d5891b] focus:outline-none">
+               class="w-full min-w-0 rounded-lg border border-white/10 bg-[#111315] p-2.5 text-sm text-white focus:border-[#d5891b]/70 focus:outline-none focus:ring-2 focus:ring-[#d5891b]/40">
     </div>
 
     <!-- Botões do sidebar -->
     <div class="flex flex-col gap-3 mt-5">
         <!-- Botão Filtrar -->
         <button type="submit" 
-            class="relative inline-flex items-center justify-center px-6 py-3 overflow-hidden font-bold text-white rounded-md shadow-2xl group">
-            <span class="absolute inset-0 w-full h-full transition duration-300 ease-out opacity-0 
-                         bg-gradient-to-br from-[#d5891b]/70 via-[#e29b37]/50 to-[#7f3a0e]/30 
-                         group-hover:opacity-100 rounded-md"></span>
-            <span class="absolute top-0 left-0 w-full bg-gradient-to-b from-white to-transparent opacity-5 h-1/3 rounded-t-md"></span>
-            <span class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-white to-transparent opacity-5 rounded-b-md"></span>
-            <span class="absolute bottom-0 left-0 w-4 h-full bg-gradient-to-r from-white to-transparent opacity-5 rounded-l-md"></span>
-            <span class="absolute bottom-0 right-0 w-4 h-full bg-gradient-to-l from-white to-transparent opacity-5 rounded-r-md"></span>
-            <span class="absolute inset-0 w-full h-full border border-[#d5891b]/50 rounded-md opacity-20"></span>
-            <span class="absolute w-0 h-0 transition-all duration-300 ease-out bg-[#d5891b]/20 rounded-full 
-                         group-hover:w-56 group-hover:h-56 opacity-20"></span>
-            <span class="relative">Filtrar</span>
+            class="inline-flex items-center justify-center rounded-xl bg-[#d5891b] px-6 py-3 font-semibold text-[#161311] shadow-lg transition hover:bg-[#e4a642] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443] focus-visible:ring-offset-2 focus-visible:ring-offset-[#191c1e] active:scale-[.98]">
+            Filtrar
         </button>
 
         <!-- Botão Limpar filtros -->
         <button type="button" id="limpar-filtros" 
-            class="relative inline-flex items-center justify-center px-6 py-3 overflow-hidden font-bold text-white rounded-md shadow-2xl group"
+            class="inline-flex items-center justify-center rounded-xl border border-white/12 bg-white/[.04] px-6 py-3 font-medium text-gray-200 transition hover:bg-white/[.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443] active:scale-[.98]"
             onclick="document.getElementById('sidebar-filtros').reset();">
-            <span class="absolute inset-0 w-full h-full transition duration-300 ease-out opacity-0 
-                         bg-gradient-to-br from-gray-800 via-gray-700 to-black 
-                         group-hover:opacity-100 rounded-md"></span>
-            <span class="absolute top-0 left-0 w-full bg-gradient-to-b from-white to-transparent opacity-5 h-1/3 rounded-t-md"></span>
-            <span class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-white to-transparent opacity-5 rounded-b-md"></span>
-            <span class="absolute bottom-0 left-0 w-4 h-full bg-gradient-to-r from-white to-transparent opacity-5 rounded-l-md"></span>
-            <span class="absolute bottom-0 right-0 w-4 h-full bg-gradient-to-l from-white to-transparent opacity-5 rounded-r-md"></span>
-            <span class="absolute inset-0 w-full h-full border border-gray-600 rounded-md opacity-20"></span>
-            <span class="absolute w-0 h-0 transition-all duration-300 ease-out bg-gray-500/20 rounded-full 
-                         group-hover:w-56 group-hover:h-56 opacity-20"></span>
-            <span class="relative">Limpar filtros</span>
+            Limpar filtros
         </button>
     </div>
 </form>
 
         <!-- Grid de produtos (3 colunas centralizadas) -->
         <div id="produtos-container"
-             class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 justify-items-center gap-8 mt-12 pl-36 transition-all duration-300">
+             class="mx-auto mt-14 grid w-full max-w-7xl grid-cols-1 justify-items-stretch gap-5 px-1 transition-all duration-300 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 lg:gap-6">
         </div>
     </div>
 
     <!-- Paginação e texto -->
-    <div class="mt-12 mb-32 text-center">
+    <div class="mb-24 mt-10 text-center">
         <div id="paginacao-container" class="flex justify-center mb-2"></div>
-        <div id="texto-container" class="text-gray-400 text-sm mb-10"></div>
+        <div id="texto-container" class="mb-10 text-sm text-gray-500"></div>
     </div>
 
     <script>

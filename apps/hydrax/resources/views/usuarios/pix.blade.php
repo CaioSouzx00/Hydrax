@@ -6,9 +6,9 @@
     <title>Pagamento Pix - Hydrax</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gradient-to-b from-[#211828] via-[#0b282a] to-[#17110d] min-h-screen flex items-center justify-center font-sans text-white">
+<body class="min-h-screen flex items-center justify-center bg-[#111315] bg-[radial-gradient(ellipse_at_50%_-20%,rgba(32,55,58,.38),transparent_55%),linear-gradient(180deg,#111315,#151719_52%,#101213)] px-4 py-8 font-sans text-[#f4f1eb] antialiased">
 
-    <div class="bg-white/5 backdrop-blur-lg border border-white/10 p-10 rounded-2xl shadow-2xl w-full max-w-lg text-center">
+    <div class="w-full max-w-lg rounded-3xl border border-white/10 bg-[#191c1e]/90 p-6 text-center shadow-[0_24px_80px_rgba(0,0,0,.4)] backdrop-blur-lg sm:p-10">
 
         <!-- Título -->
         <h1 class="text-3xl font-extrabold mb-6 tracking-tight text-[#14ba88]">

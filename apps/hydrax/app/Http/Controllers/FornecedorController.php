@@ -136,14 +136,17 @@ class FornecedorController extends Controller
     {
         $pendente = FornecedorPendente::findOrFail($id);
 
-        Fornecedor::create([
-            'nome_empresa' => $pendente->nome_empresa,
-            'cnpj' => $pendente->cnpj,
-            'email' => $pendente->email,
-            'telefone' => $pendente->telefone,
-            'password' => Hash::make($pendente->password),
-            'foto' => $pendente->foto,
-        ]);
+        // A falha ao notificar não pode deixar a aprovação presa nem duplicar o fornecedor em uma nova tentativa.
+        Fornecedor::firstOrCreate(
+            ['cnpj' => $pendente->cnpj],
+            [
+                'nome_empresa' => $pendente->nome_empresa,
+                'email' => $pendente->email,
+                'telefone' => $pendente->telefone,
+                'password' => Hash::make($pendente->password),
+                'foto' => $pendente->foto,
+            ]
+        );
 
         $this->novuService->sendFornecedorAprovado(
             subscriberId: 'fornecedor_' . $pendente->id,

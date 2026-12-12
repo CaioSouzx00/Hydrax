@@ -18,9 +18,8 @@
     }
 
     body {
-      background: linear-gradient(45deg,rgb(0, 0, 0),rgb(23, 17, 13), #000000);
-      background-size: 400% 400%;
-      animation: moveBackground 15s ease infinite;
+      background: radial-gradient(ellipse at 50% -20%, rgba(32,55,58,.38), transparent 55%), linear-gradient(180deg,#111315,#151719 52%,#101213);
+      color: #f4f1eb;
       position: relative;
       z-index: 1;
     }

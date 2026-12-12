@@ -74,8 +74,8 @@ class NovuService
                 'error' => 'No response from Novu'
             ];
 
-        } catch (\Exception $e) {
-            Log::error("Novu event trigger exception", [
+        } catch (\Throwable $e) {
+            Log::error("Novu event trigger failure", [
                 'workflow' => $workflowKey,
                 'subscriber_id' => $subscriberId,
                 'email' => $email,

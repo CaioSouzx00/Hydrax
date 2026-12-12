@@ -9,26 +9,22 @@
   <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    @keyframes moveBackground {
-      0% {
-        background-position: 0% 50%;
-      }
-
-      50% {
-        background-position: 100% 50%;
-      }
-
-      100% {
-        background-position: 0% 50%;
-      }
-    }
     body {
-      background: linear-gradient(45deg, #211828, #0b282a, #17110d);
-      background-size: 400% 400%;
-      animation: moveBackground 15s ease infinite;
+      background: radial-gradient(ellipse at 50% -20%, rgba(32,55,58,.38), transparent 55%), linear-gradient(180deg,#111315,#151719 52%,#101213);
       position: relative;
       font-family: 'Poppins', sans-serif;
     }
+
+    #cadastro-card label { display: block; margin-bottom: .45rem; color: #d6d3ce; font-size: .82rem; font-weight: 500; }
+    #cadastro-card input:not([type="hidden"]) {
+      width: 100%; min-height: 2.9rem; border: 1px solid rgba(255,255,255,.13); border-radius: .8rem;
+      background: rgba(17,19,21,.82); padding: .7rem .9rem; color: #f4f1eb; transition: border-color .18s, box-shadow .18s, background-color .18s;
+    }
+    #cadastro-card input::placeholder { color: #777d7f; }
+    #cadastro-card input:focus-visible, #custom-select-button:focus-visible { outline: 2px solid #e0a443; outline-offset: 2px; border-color: #e0a443; }
+    #cadastro-card input:hover, #custom-select-button:hover { border-color: rgba(224,164,67,.55); }
+    #custom-select-button { min-height: 2.9rem; border-color: rgba(255,255,255,.13); border-radius: .8rem; background: rgba(17,19,21,.82); }
+    @media (max-width: 639px) { #cadastro-card { padding: 1.25rem; } }
 
     body::before {
       content: "";
@@ -49,11 +45,11 @@
   </style>
 </head>
 
-<body class="min-h-screen overflow-hidden">
+<body class="min-h-screen overflow-x-hidden text-[#f4f1eb] antialiased">
 
 <!-- Botão voltar -->
 <a href="{{ url()->previous() }}"
-   class="group fixed top-4 left-4 z-50 flex h-10 w-10 items-center rounded-full bg-[#14ba88] text-white overflow-hidden transition-all duration-300 ease-in-out hover:w-28 hover:bg-[#117c66]"
+   class="group fixed top-4 left-4 z-50 flex h-10 w-10 items-center rounded-full border border-white/10 bg-[#202426] text-white overflow-hidden transition-all duration-300 ease-in-out hover:w-28 hover:bg-[#303638] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443]"
    title="Voltar" aria-label="Botão Voltar">
     <div class="flex items-center justify-center w-10 h-10 shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -66,25 +62,21 @@
 </a>
 
   <!-- Texto invisível até o hover, mas com espaço reservado -->
-  <span class="ml-2 w-0 group-hover:w-auto opacity-0 group-hover:opacity-100 overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out">
-    Voltar
-  </span>
-</a>
 
   <!-- Partículas -->
   <div id="particles-js"></div>
 
-  <main class="flex items-center justify-center min-h-screen px-4">
-    <div class="w-full max-w-2xl bg-black/30 border border-[#d5891b]/25 rounded-2xl shadow-[0_0_30px_rgba(139,92,246,0.05)] p-8">
+  <main class="flex min-h-screen flex-col items-center justify-center px-4 py-20">
+    <div id="cadastro-card" class="w-full max-w-3xl rounded-3xl border border-white/10 bg-[#191c1e]/95 p-5 shadow-[0_24px_80px_rgba(0,0,0,.4)] sm:p-8">
 
       <h1
-        class="text-3xl font-semibold text-center text-transparent bg-clip-text bg-gradient-to-r from-[#d5891b] via-[#7f3a0e] to-[#d5891b] bg-[length:200%_200%] bg-left hover:bg-right transition-all duration-700 ease-in-out drop-shadow-2xl mb-6">
+        class="mb-8 text-center text-2xl font-semibold tracking-tight text-white sm:text-3xl">
         Cadastro de Usuário
       </h1>
 
       <!-- Mensagens de erro ou sucesso -->
       @if ($errors->any())
-        <div class="bg-red-500 text-white p-4 mb-6 rounded">
+        <div role="alert" class="mb-6 rounded-xl border border-red-400/25 bg-red-400/10 p-4 text-sm text-red-100">
           <ul>
             @foreach ($errors->all() as $error)
               <li>{{ $error }}</li>
@@ -98,7 +90,7 @@
 
        @csrf
 
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
 <!-- Nome completo -->
 <div>
   <label for="nome_completo"
@@ -108,7 +100,7 @@
 </div>
 
 <!-- Sexo -->
-<div class="w-full relative" id="custom-select-sexo" style="max-width: 320px;">
+<div class="relative w-full" id="custom-select-sexo">
   <label for="custom-select-button" class="block text-sm font-medium text-gray-300 mb-1 drop-shadow-[0_0_2px_rgba(139,92,246,0.4)]">Sexo</label>
 
   <button
@@ -134,19 +126,19 @@
     <li
       role="option"
       data-value="masculino"
-      class="cursor-pointer px-4 py-2 bg-gray-800 hover:bg-[#14ba88] hover:text-white"
+      class="cursor-pointer px-4 py-2 bg-gray-800 hover:bg-[#d5891b] hover:text-[#171412] focus:bg-[#d5891b] focus:text-[#171412]"
       tabindex="0"
     >Masculino</li>
     <li
       role="option"
       data-value="feminino"
-      class="cursor-pointer px-4 py-2 bg-gray-800 hover:bg-[#14ba88] hover:text-white"
+      class="cursor-pointer px-4 py-2 bg-gray-800 hover:bg-[#d5891b] hover:text-[#171412] focus:bg-[#d5891b] focus:text-[#171412]"
       tabindex="0"
     >Feminino</li>
     <li
       role="option"
       data-value="outro"
-      class="cursor-pointer px-4 py-2 bg-gray-800 hover:bg-[#14ba88] hover:text-white"
+      class="cursor-pointer px-4 py-2 bg-gray-800 hover:bg-[#d5891b] hover:text-[#171412] focus:bg-[#d5891b] focus:text-[#171412]"
       tabindex="0"
     >Outro</li>
   </ul>
@@ -267,9 +259,10 @@
 
 
         <!-- Botão de envio -->
+        </div>
         <button type="submit"
-          class="relative w-full mt-4 py-3 inline-flex items-center justify-center text-lg font-medium bg-black/20 text-[#14ba88] border-2 border-[#14ba88] rounded-full hover:text-white group overflow-hidden">
-          <span class="absolute left-0 block w-full h-0 transition-all bg-[#14ba88] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-400 ease"></span>
+          class="group relative mt-2 inline-flex w-full items-center justify-center overflow-hidden rounded-xl bg-[#d5891b] px-5 py-3.5 text-base font-semibold text-[#171412] shadow-lg transition hover:bg-[#e4a642] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443] focus-visible:ring-offset-2 focus-visible:ring-offset-[#191c1e] active:scale-[.99]">
+          <span class="absolute inset-0 translate-y-full bg-[#e4a642] transition-transform duration-300 group-hover:translate-y-0"></span>
           <span class="absolute right-0 flex items-center justify-start w-10 h-10 duration-300 transform translate-x-full group-hover:translate-x-0 ease">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>

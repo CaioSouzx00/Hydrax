@@ -15,9 +15,10 @@
   <style>
     body {
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(to bottom right, #211828, #0b282a, #17110d);
-      height: 100vh;
-      overflow: hidden;
+      background: radial-gradient(ellipse at 50% -20%, rgba(32,55,58,.38), transparent 55%), linear-gradient(180deg,#111315,#151719 52%,#101213);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #f4f1eb;
     }
 
     /* Overlay */

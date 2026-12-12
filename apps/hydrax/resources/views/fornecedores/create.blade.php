@@ -9,19 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
   <style>
-    @keyframes moveBackground {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
     body {
-      background: linear-gradient(45deg, #211828, #0b282a, #17110d);
-      background-size: 400% 400%;
-      animation: moveBackground 15s ease infinite;
+      background: radial-gradient(ellipse at 50% -20%, rgba(32,55,58,.38), transparent 55%), linear-gradient(180deg,#111315,#151719 52%,#101213);
       position: relative;
       font-family: 'Poppins', sans-serif;
       z-index: 1;
     }
+    #fornecedor-cadastro label { display: block; margin-bottom: .45rem; color: #d6d3ce; font-size: .82rem; font-weight: 500; }
+    #fornecedor-cadastro input:not([type="hidden"]) {
+      width: 100%; min-height: 2.9rem; border: 1px solid rgba(255,255,255,.13); border-radius: .8rem;
+      background: rgba(17,19,21,.82); padding: .7rem .9rem; color: #f4f1eb; transition: border-color .18s, box-shadow .18s, background-color .18s;
+    }
+    #fornecedor-cadastro input:focus-visible { outline: 2px solid #e0a443; outline-offset: 2px; border-color: #e0a443; }
+    #fornecedor-cadastro input:hover { border-color: rgba(224,164,67,.55); }
+    #fornecedor-cadastro input[type="file"]::file-selector-button { border: 0; border-radius: 9999px; background: #d5891b; padding: .5rem .9rem; color: #171412; font-weight: 600; cursor: pointer; }
     body::before {
       content: "";
       position: absolute;
@@ -37,11 +38,11 @@
     }
   </style>
 </head>
-<body class="min-h-screen overflow-hidden">
+<body class="min-h-screen overflow-x-hidden text-[#f4f1eb] antialiased">
 
   <!-- Botão voltar -->
   <a href="{{ route('fornecedores.login') }}"
-    class="group fixed top-4 left-4 z-50 flex h-10 w-10 items-center rounded-full bg-[#14ba88] text-white overflow-hidden transition-all duration-300 ease-in-out hover:w-28 hover:bg-[#4a8978]"
+    class="group fixed top-4 left-4 z-50 flex h-10 w-10 items-center rounded-full border border-white/10 bg-[#202426] text-white overflow-hidden transition-all duration-300 ease-in-out hover:w-28 hover:bg-[#303638] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443]"
     title="Voltar para o login" aria-label="Botão Voltar">
     <div class="flex items-center justify-center w-10 h-10 shrink-0">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -54,30 +55,30 @@
   </a>
 
   <!-- Container -->
-  <div class="flex items-center justify-center min-h-screen px-4">
-    <div class="w-full max-w-2xl bg-black/30 border border-[#D5891B]/25 rounded-2xl shadow-[0_0_30px_rgba(139,92,246,0.05)] p-8">
+  <div class="flex min-h-screen items-center justify-center px-4 py-20">
+    <div id="fornecedor-cadastro" class="w-full max-w-3xl rounded-3xl border border-white/10 bg-[#191c1e]/95 p-5 shadow-[0_24px_80px_rgba(0,0,0,.4)] sm:p-8">
 
       <!-- Título -->
       <h1
-        class="text-3xl font-semibold text-center text-transparent bg-clip-text bg-gradient-to-r from-[#d5891b] via-[#7f3a0e] to-[#d5891b] bg-[length:200%_200%] bg-left hover:bg-right transition-all duration-700 ease-in-out drop-shadow-2xl mb-6">
+        class="mb-8 text-center text-2xl font-semibold tracking-tight text-white sm:text-3xl">
         Cadastro de Fornecedor
       </h1>
 
       <!-- Mensagens -->
       @if (session('success'))
-        <div class="bg-green-500/20 border border-green-500 text-green-200 px-4 py-2 rounded mb-4 text-sm">
+        <div role="status" class="mb-4 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-100">
           {{ session('success') }}
         </div>
       @endif
 
       @if (session('error'))
-        <div class="bg-red-500/20 border border-red-500 text-red-200 px-4 py-2 rounded mb-4 text-sm">
+        <div role="alert" class="mb-4 rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-100">
           {{ session('error') }}
         </div>
       @endif
 
       @if ($errors->any())
-        <div class="bg-red-500/20 border border-red-500 text-red-200 px-4 py-2 rounded mb-4 text-sm">
+        <div role="alert" class="mb-4 rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-100">
           <ul class="list-disc list-inside">
             @foreach ($errors->all() as $error)
               <li>{{ $error }}</li>
@@ -202,10 +203,10 @@
   <!-- Botão de envio -->
   <button
     type="submit"
-    class="relative w-full mt-4 py-3 inline-flex items-center justify-center text-lg font-medium bg-black/20 text-[#14ba88] border-2 border-[#14ba88] rounded-full hover:text-white group overflow-hidden"
+    class="group relative mt-2 inline-flex w-full items-center justify-center overflow-hidden rounded-xl bg-[#d5891b] px-5 py-3.5 text-base font-semibold text-[#171412] shadow-lg transition hover:bg-[#e4a642] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443] focus-visible:ring-offset-2 focus-visible:ring-offset-[#191c1e] active:scale-[.99]"
   >
     <span
-      class="absolute left-0 block w-full h-0 transition-all bg-[#14ba88] opacity-100 group-hover:h-full top-1/2 group-hover:top-0 duration-400 ease"
+      class="absolute inset-0 translate-y-full bg-[#e4a642] transition-transform duration-300 group-hover:translate-y-0"
     ></span>
     <span
       class="absolute right-0 flex items-center justify-start w-10 h-10 duration-300 transform translate-x-full group-hover:translate-x-0 ease"

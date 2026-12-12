@@ -6,10 +6,10 @@
     <title>Meu Perfil - Hydrax</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gradient-to-br from-[#211828] via-[#0b282a] to-[#17110d] font-sans text-white">
+<body class="min-h-screen bg-[#111315] bg-[radial-gradient(ellipse_at_50%_-20%,rgba(32,55,58,.38),transparent_55%),linear-gradient(180deg,#111315,#151719_52%,#101213)] font-sans text-[#f4f1eb] antialiased">
 
 <a href="{{ route('dashboard') }}"
-   class="group fixed top-4 left-4 z-50 flex h-10 w-10 items-center rounded-full bg-[#14ba88] text-white overflow-hidden transition-all duration-300 ease-in-out hover:w-28 hover:bg-[#117c66]"
+   class="group fixed top-4 left-4 z-50 flex h-10 w-10 items-center rounded-full border border-white/10 bg-[#202426] text-white overflow-hidden transition-all duration-300 ease-in-out hover:w-28 hover:bg-[#303638] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443]"
    title="Voltar" aria-label="Botão Voltar">
     <div class="flex items-center justify-center w-10 h-10 shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -22,9 +22,9 @@
 </a>
 
 
-<div class="flex min-h-screen p-8 gap-8">
+<div class="mx-auto flex min-h-screen max-w-7xl flex-col gap-5 px-4 py-20 sm:px-6 lg:flex-row lg:gap-8 lg:px-8 lg:py-8">
 
-<aside class="w-1/4 bg-[#1a1a1a]/50 rounded-lg shadow-lg p-5 border border-[#2c2c2c]">
+<aside class="w-full rounded-2xl border border-white/10 bg-[#191c1e]/90 p-5 shadow-[0_18px_48px_rgba(0,0,0,.22)] lg:w-1/4">
   <div class="text-center mb-6">
     <div class="w-20 h-20 rounded-full bg-[#0aa174] text-white flex items-center justify-center text-3xl font-bold select-none mx-auto">
       {{ collect(explode(' ', $usuario->nome_completo))->map(fn($p) => strtoupper(substr($p, 0, 1)))->join('') }}

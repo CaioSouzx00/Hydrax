@@ -8,9 +8,9 @@
 <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="min-h-screen bg-gradient-to-br from-[#211828] via-[#0b282a] to-[#17110d] text-gray-100 font-sans">
+<body class="min-h-screen bg-[#111315] bg-[radial-gradient(ellipse_at_50%_-20%,rgba(32,55,58,.38),transparent_55%),linear-gradient(180deg,#111315,#151719_52%,#101213)] font-sans text-gray-100 antialiased">
 <!-- Navbar -->
-  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-gradient-to-br from-[#211828]/90 via-[#0b282a]/90 to-[#17110d]/90ss border-b border-[#7f3a0e] shadow-sm">
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/[.08] bg-[#111315]/85 shadow-[0_8px_30px_rgba(0,0,0,.18)] backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
 
       <!-- Logo -->
@@ -53,9 +53,9 @@
 
 
 
-<div class="max-w-7xl mx-auto p-6 mt-20">
+<div class="mx-auto mt-20 max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
 
-     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative">
+     <div class="relative grid grid-cols-1 items-start gap-8 md:grid-cols-2 lg:gap-12">
          
          <div>
              @php
@@ -65,13 +65,14 @@
              @endphp
 
              <img src="{{ asset('storage/' . ($fotos[0] ?? 'sem-imagem.png')) }}"
-                  class="w-full h-[480px] object-cover rounded-md border border-[#d5891b]/50 shadow main-image cursor-pointer">
+                  alt="{{ $produto->nome }}"
+                  class="main-image aspect-[4/3] max-h-[680px] w-full cursor-pointer rounded-[1.5rem] border border-white/10 bg-[#1c2022] object-cover shadow-[0_24px_60px_rgba(0,0,0,.28)]">
                  
 @if(count($fotos) > 1)
     <div class="grid grid-cols-4 gap-3 mt-4">
         @foreach(array_slice($fotos, 1, 4) as $foto)
             <img src="{{ asset('storage/' . $foto) }}"
-                 class="w-20 h-20 rounded-md border border-[#333] cursor-pointer hover:opacity-80"
+                 class="h-16 w-16 cursor-pointer rounded-xl border border-white/10 object-cover transition hover:border-[#d5891b]/60 hover:opacity-90 sm:h-20 sm:w-20"
                  onclick="document.querySelector('.main-image').src=this.src">
         @endforeach
     </div>
@@ -80,7 +81,7 @@
         <div class="flex flex-wrap gap-3 mt-4">
             @foreach(array_slice($fotos, 5) as $foto)
                 <img src="{{ asset('storage/' . $foto) }}"
-                     class="w-20 h-20 rounded-md border border-[#333] cursor-pointer hover:opacity-80"
+                class="h-16 w-16 cursor-pointer rounded-xl border border-white/10 object-cover transition hover:border-[#d5891b]/60 hover:opacity-90 sm:h-20 sm:w-20"
                      onclick="document.querySelector('.main-image').src=this.src">
             @endforeach
         </div>
@@ -90,7 +91,7 @@
 
 @if($produto->fornecedor)
     <a href="{{ route('empresa.mostrar', $produto->fornecedor->id_fornecedores) }}"
-       class="flex items-center gap-3 mt-6 hover:bg-[#222]/30 p-2 rounded-lg transition">
+       class="mt-6 flex items-center gap-3 rounded-xl border border-white/8 p-3 transition hover:border-white/15 hover:bg-white/[.04]">
         <img src="{{ $produto->fornecedor->foto ? asset('storage/' . $produto->fornecedor->foto) : asset('storage/sem-logo.png') }}" 
              alt="Logo {{ $produto->fornecedor->nome_empresa }}"
              class="w-12 h-12 rounded-full object-cover border-2 border-[#d5891b]/50">
@@ -103,12 +104,12 @@
 
          </div>
 
-         <div class="flex flex-col gap-6">
-             <h1 class="text-4xl font-bold tracking-tight text-white">{{ $produto->nome }}</h1>
+         <div class="flex flex-col gap-6 rounded-[1.5rem] border border-white/10 bg-[#191c1e]/75 p-5 shadow-[0_18px_48px_rgba(0,0,0,.2)] sm:p-7">
+             <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{{ $produto->nome }}</h1>
 <div class="flex items-center gap-2">
     @for ($i = 1; $i <= 5; $i++)
         @if ($i <= floor($notaMedia))
-            <span class="text-[#14ba88]">&#9733;</span>
+    <span class="text-[#e0a443]">&#9733;</span>
         @elseif ($i - 0.5 <= $notaMedia)
             <span class="text-[#14ba88] opacity-50">&#9733;</span>
         @else
@@ -117,10 +118,10 @@
     @endfor
     <span class="text-gray-400 text-sm">({{ $totalAvaliadores }} avaliações)</span>
 </div>
-             <div>
-                 <span class="text-3xl font-bold text-white block">R$ {{ number_format($produto->preco, 2, ',', '.') }}</span>
-                 <span class="text-sm line-through text-gray-500">R$ {{ number_format($produto->preco * 1.2, 2, ',', '.') }}</span>
-                 <span class="text-sm text-[#14ba88]">22% OFF</span>
+            <div class="border-y border-white/8 py-4">
+                 <span class="block text-3xl font-semibold text-white">R$ {{ number_format($produto->preco, 2, ',', '.') }}</span>
+                 <span class="mr-2 text-sm text-gray-500 line-through">R$ {{ number_format($produto->preco * 1.2, 2, ',', '.') }}</span>
+                 <span class="text-sm font-medium text-[#e0a443]">22% OFF</span>
              </div>
 
 <div class="mt-4">
@@ -140,7 +141,7 @@
             <img 
                 src="{{ $fotoVariantePrincipal ? asset('storage/' . $fotoVariantePrincipal) : '' }}" 
                 alt="{{ $variante->cor }}" 
-                class="w-12 h-12 border rounded cursor-pointer hover:opacity-80"
+                class="h-14 w-14 cursor-pointer rounded-xl border border-white/10 bg-[#202326] object-cover transition hover:border-[#d5891b]/70 hover:opacity-90"
                 onclick="trocarCor('{{ route('produtos.detalhes', $variante->id_produtos) }}')"
             >
         @endforeach
@@ -164,7 +165,7 @@ function trocarCor(url) {
                  <div class="flex gap-3">
                      @foreach($coresComPrincipal as $img)
                          <img src="{{ asset('storage/' . $img) }}"
-                              class="w-16 h-16 rounded-md border border-[#333] cursor-pointer hover:opacity-80 transition"
+                              class="h-16 w-16 cursor-pointer rounded-xl border border-white/10 object-cover transition hover:border-[#d5891b]/70 hover:opacity-90"
                               onclick="document.querySelector('.main-image').src=this.src">
                      @endforeach
                  </div>
@@ -175,7 +176,7 @@ function trocarCor(url) {
              <div class="flex flex-wrap gap-2">
                  @foreach($tamanhos as $tamanho)
                      <button type="button" 
-                             class="tamanho-btn-produto px-4 py-2 border border-gray-600 rounded-md hover:bg-[#14ba88]/20 transition"
+                             class="tamanho-btn-produto rounded-xl border border-white/15 bg-white/[.03] px-4 py-2.5 text-sm font-medium transition hover:border-[#d5891b]/60 hover:bg-[#d5891b]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443]"
                              data-tamanho="{{ $tamanho }}">
                          {{ $tamanho }}
                      </button>
@@ -190,7 +191,7 @@ function trocarCor(url) {
          @csrf
          <input type="hidden" name="tamanho" id="tamanhoSelecionadoPrincipal">
 <button type="submit" 
-        class="relative w-full px-5 py-3 overflow-hidden font-medium text-gray-600 bg-gray-100 border border-[#14ba88] rounded-lg shadow-inner group text-lg">
+        class="relative w-full overflow-hidden rounded-xl border border-[#d5891b] bg-[#d5891b] px-5 py-3.5 text-base font-semibold text-[#171412] shadow-lg transition hover:bg-[#e4a642] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443] focus-visible:ring-offset-2 focus-visible:ring-offset-[#191c1e] group">
 
     <!-- Top border -->
     <span class="absolute top-0 left-0 w-0 h-0 transition-all duration-200 border-t-2 border-[#14ba88] group-hover:w-full ease"></span>
@@ -217,11 +218,10 @@ function trocarCor(url) {
      </form>
 
 
-<form action="{{ route('lista-desejos.store', $produto->id_produtos) }}" method="POST" class="absolute top-[435px] right-0.5 z-20">
+<form action="{{ route('lista-desejos.store', $produto->id_produtos) }}" method="POST" class="static z-20 shrink-0">
     @csrf
     <button type="submit" class="wishlist-btn w-10 h-10 flex items-center justify-center 
-                                   bg-black/20 border border-[#d5891b]/50 rounded-lg 
-                                   hover:bg-black/30 transition">
+                                   rounded-xl border border-white/15 bg-white/[.04] transition hover:border-[#d5891b]/60 hover:bg-[#d5891b]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a443]">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#d5891b]" 
              fill="{{ $isDesejado ? '#d5891b' : 'none' }}" 
              viewBox="0 0 24 24" stroke="currentColor">
